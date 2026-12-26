@@ -193,4 +193,210 @@
       th { background: #e2e8f0 !important; color: #000 !important; }
       input.qty-input { border: none; background: transparent; text-align: center; }
       .summary-grid { display: none; }
-      footer { border-top: 1px solid #
+      footer { border-top: 1px solid #cbd5e1; margin-top: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <input type="text" id="clinicNameInput" class="clinic-name-input" value="ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা" />
+      <div class="edit-hint">(ক্লিনিকের নাম পরিবর্তন করতে উপরের নামের ওপর ক্লিক করে এডিট করুন)</div>
+      <div class="subtitle">ওষুধের স্টক ম্যানেজমেন্ট ও দৈনিক লেজার (২২ প্রকার সরকারি ওষুধ - EDCL)</div>
+    </header>
+
+    <div class="toolbar">
+      <input type="text" id="searchInput" class="search-box" placeholder="ওষুধের নাম লিখে খুঁজুন..." />
+      <div class="btn-group">
+        <button class="btn-primary" onclick="exportCSV()">CSV ডাউনলোড</button>
+        <button class="btn-secondary" onclick="window.print()">প্রিন্ট রিপোর্ট (A4)</button>
+        <button class="btn-danger" onclick="resetAll()">সব শূন্য (Reset) করুন</button>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="label">মোট বর্তমান স্টক</div>
+        <div class="value" id="sumOpening">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">মোট প্রাপ্ত মেডিসিন</div>
+        <div class="value" id="sumReceived">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">সর্বমোট (স্টক + প্রাপ্ত)</div>
+        <div class="value" id="sumTotal">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">মোট খরচ</div>
+        <div class="value" id="sumDispensed">0</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">মোট অবশিষ্ট স্টক</div>
+        <div class="value" id="sumRemaining">0</div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ক্রমিক</th>
+            <th>ওষুধের নাম ও মাত্রা</th>
+            <th>ইউনিট</th>
+            <th>বর্তমান স্টক</th>
+            <th>প্রাপ্ত মেডিসিন</th>
+            <th>মোট</th>
+            <th>খরচ</th>
+            <th>অবশিষ্ট স্টক</th>
+          </tr>
+        </thead>
+        <tbody id="medicineTableBody"></tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">সর্বমোট (Total)</td>
+            <td id="footOpening">0</td>
+            <td id="footReceived">0</td>
+            <td id="footTotal">0</td>
+            <td id="footDispensed">0</td>
+            <td id="footRemaining">0</td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+
+    <footer>
+      প্রস্তুতকারকঃ নাজমূল মোড়ল, কয়রা, খুলনা।
+    </footer>
+  </div>
+
+  <script>
+    const defaultMedicines = [
+      { id: 1, name: "অ্যালবেনডাজল ট্যাবলেট ৪০০ মি. গ্রা. (চুষে খাওয়ার জন্য)", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
+      { id: 2, name: "অ্যামলোডিপিন ট্যাবলেট ৫ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
+      { id: 3, name: "এন্টাসিড ট্যাবলেট ৬৫০ মি. গ্রা. (চুষে খাওয়ার জন্য)", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
+      { id: 4, name: "ক্লোরফেনিরামিন ট্যাবলেট ৪ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
+      { id: 5, name: "ক্যালসিয়াম ল্যাকটেট ট্যাবলেট ৩০০ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
+      { id: 6, name: "ফেরাস ফিউমারেট এন্ড ফলিক এসিড ট্যাবলেট (২০০ মি. গ্রা. + ০.৪০ মি. গ্রা.)", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
+      { id: 7, name: "হাইওসিন বিউটাইল ব্রোমাইড ট্যাবলেট ১০ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
+      { id: 8, name: "মেটফরমিন ট্যাবলেট ৫০০ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
+      { id: 9, name: "প্যান্টোপ্রাজল ট্যাবলেট ২০ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
+      { id: 10, name: "প্যারাসিটামল ট্যাবলেট ৫০০ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
+      { id: 11, name: "স্যালবিউটামল ট্যাবলেট ২ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
+      { id: 12, name: "ভিটামিন বি-কমপ্লেক্স ট্যাবলেট", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
+      { id: 13, name: "জিঙ্ক ডিসপারসিবল ট্যাবলেট ২০ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
+      { id: 14, name: "ক্লোরফেনিরামিন সিরাপ ৬০ মি. লি.", unit: "বোতল", opening: 0, received: 0, dispensed: 0 },
+      { id: 15, name: "স্যালবিউটামল সিরাপ ৬০ মি. লি.", unit: "বোতল", opening: 0, received: 0, dispensed: 0 },
+      { id: 16, name: "প্যারাসিটামল সাসপেনশন ৬০ মি. লি.", unit: "বোতল", opening: 0, received: 0, dispensed: 0 },
+      { id: 17, name: "জেনশন ভায়োলেট টপিক্যাল সলিউশন ২%, ১০ মি. লি.", unit: "ভায়াল", opening: 0, received: 0, dispensed: 0 },
+      { id: 18, name: "বেনজাইল বেনজয়েট এপ্লিকেশন ১০০ মি. লি.", unit: "বোতল", opening: 0, received: 0, dispensed: 0 },
+      { id: 19, name: "নিওমাইসিন এন্ড ব্যাসিট্রাসিন অয়েন্টমেন্ট ১০ গ্রাম", unit: "টিউব", opening: 0, received: 0, dispensed: 0 },
+      { id: 20, name: "বেনজয়িক এসিড ও স্যালিসাইলিক এসিড অয়েন্টমেন্ট ১ কেজি (কম্পাউন্ড বেনজয়িক এসিড অয়েন্টমেন্ট)", unit: "জার", opening: 0, received: 0, dispensed: 0 },
+      { id: 21, name: "ক্লোরামফেনিকল আই ড্রপ ০.৫%, ১০ মি. লি.", unit: "ভায়াল", opening: 0, received: 0, dispensed: 0 },
+      { id: 22, name: "ওরাল রিহাইড্রেশন সল্টস্ (ওআরএস)", unit: "প্যাকেট", opening: 0, received: 0, dispensed: 0 }
+    ];
+
+    const STORAGE_KEY = "bhagba_cc_medicine_v2";
+    const CLINIC_NAME_KEY = "bhagba_cc_clinic_name";
+
+    let medicines = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultMedicines;
+
+    const clinicNameInput = document.getElementById("clinicNameInput");
+    const savedClinicName = localStorage.getItem(CLINIC_NAME_KEY);
+    if (savedClinicName) {
+      clinicNameInput.value = savedClinicName;
+    }
+    clinicNameInput.addEventListener("input", () => {
+      localStorage.setItem(CLINIC_NAME_KEY, clinicNameInput.value);
+    });
+
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(medicines));
+    }
+
+    function renderTable() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const tbody = document.getElementById("medicineTableBody");
+      tbody.innerHTML = "";
+
+      let sumOpening = 0, sumReceived = 0, sumTotal = 0, sumDispensed = 0, sumRemaining = 0;
+
+      medicines.forEach((med, index) => {
+        const total = med.opening + med.received;
+        const remaining = total - med.dispensed;
+
+        sumOpening += med.opening;
+        sumReceived += med.received;
+        sumTotal += total;
+        sumDispensed += med.dispensed;
+        sumRemaining += remaining;
+
+        if (query && !med.name.toLowerCase().includes(query)) return;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${med.id}</td>
+          <td class="name-col">${med.name}</td>
+          <td>${med.unit}</td>
+          <td><input type="number" min="0" class="qty-input" value="${med.opening}" onchange="updateQty(${index}, 'opening', this.value)" /></td>
+          <td><input type="number" min="0" class="qty-input" value="${med.received}" onchange="updateQty(${index}, 'received', this.value)" /></td>
+          <td class="calc-cell">${total}</td>
+          <td><input type="number" min="0" class="qty-input" value="${med.dispensed}" onchange="updateQty(${index}, 'dispensed', this.value)" /></td>
+          <td class="calc-cell">${remaining}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("sumOpening").innerText = sumOpening;
+      document.getElementById("sumReceived").innerText = sumReceived;
+      document.getElementById("sumTotal").innerText = sumTotal;
+      document.getElementById("sumDispensed").innerText = sumDispensed;
+      document.getElementById("sumRemaining").innerText = sumRemaining;
+
+      document.getElementById("footOpening").innerText = sumOpening;
+      document.getElementById("footReceived").innerText = sumReceived;
+      document.getElementById("footTotal").innerText = sumTotal;
+      document.getElementById("footDispensed").innerText = sumDispensed;
+      document.getElementById("footRemaining").innerText = sumRemaining;
+    }
+
+    function updateQty(index, field, val) {
+      const num = Math.max(0, parseInt(val, 10) || 0);
+      medicines[index][field] = num;
+      saveData();
+      renderTable();
+    }
+
+    function resetAll() {
+      if (confirm("আপনি কি নিশ্চিত যে সব ওষুধের বর্তমান স্টক, প্রাপ্ত মেডিসিন ও খরচের হিসাব শূন্য (0) করতে চান?")) {
+        medicines = defaultMedicines.map(m => ({ ...m, opening: 0, received: 0, dispensed: 0 }));
+        saveData();
+        renderTable();
+      }
+    }
+
+    function exportCSV() {
+      const clinicName = clinicNameInput.value || "কমিউনিটি ক্লিনিক";
+      let csv = `\uFEFF${clinicName}\n`;
+      csv += "ক্রমিক,ওষুধের নাম ও মাত্রা,ইউনিট,বর্তমান স্টক,প্রাপ্ত মেডিসিন,মোট,খরচ,অবশিষ্ট স্টক\n";
+      medicines.forEach(m => {
+        const total = m.opening + m.received;
+        const remaining = total - m.dispensed;
+        csv += `${m.id},"${m.name}",${m.unit},${m.opening},${m.received},${total},${m.dispensed},${remaining}\n`;
+      });
+      csv += "\nপ্রস্তুতকারকঃ নাজমূল মোড়ল, কয়রা, খুলনা।\n";
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "medicine_stock_report.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderTable);
+    renderTable();
+  </script>
+</body>
+</html>
