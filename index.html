@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ওষুধের স্টক ম্যানেজমেন্ট ও লেজার অ্যাপ - ভাগবা কমিউনিটি ক্লিনিক</title>
+    <title>ওষুধের স্টক ম্যানেজমেন্ট ও লেজার অ্যাপ </title>
     <!-- Google Font: Hind Siliguri -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -116,7 +116,7 @@
 
     <!-- Print Header (Visible only when printing) -->
     <div class="hidden print-only text-center mb-4">
-        <h2 class="text-xl font-bold text-slate-900">ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা</h2>
+        <h2 class="text-xl font-bold text-slate-900">কমিউনিটি ক্লিনিক</h2>
         <p class="text-sm font-medium text-slate-700">ওষুধের স্টক রেজিস্টার ও বিতরণ রিপোর্ট (২২ প্রকার EDCL ওষুধ)</p>
         <p class="text-xs text-slate-600 mt-1" id="print-date"></p>
     </div>
@@ -332,28 +332,28 @@
     <script>
         // Exact 22 EDCL Medicines from the government carton
         const DEFAULT_MEDICINES = [
-            { id: 1, name: "অ্যালবেনডাজল ট্যাবলেট ৪০০ মি. গ্রা. (চুষে খাওয়ার জন্য)", unit: "ট্যাবলেট", current: 0, received: 120, used: 0 },
-            { id: 2, name: "অ্যামলোডিপিন ট্যাবলেট ৫ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 1000, used: 0 },
-            { id: 3, name: "এন্টাসিড ট্যাবলেট ৬৫০ মি. গ্রা. (চুষে খাওয়ার জন্য)", unit: "ট্যাবলেট", current: 0, received: 2000, used: 0 },
-            { id: 4, name: "ক্লোরফেনিরামিন ট্যাবলেট ৪ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 2000, used: 0 },
-            { id: 5, name: "ক্যালসিয়াম ল্যাকটেট ট্যাবলেট ৩০০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 2000, used: 0 },
-            { id: 6, name: "ফেরাস ফিউমারেট এন্ড ফলিক এসিড ট্যাবলেট (২০০ মি. গ্রা. + ০.৪০ মি. গ্রা.)", unit: "ট্যাবলেট", current: 0, received: 3000, used: 0 },
-            { id: 7, name: "হাইওসিন বিউটাইল ব্রোমাইড ট্যাবলেট ১০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 50, used: 0 },
-            { id: 8, name: "মেটফরমিন ট্যাবলেট ৫০০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 1000, used: 0 },
-            { id: 9, name: "প্যান্টোপ্রাজল ট্যাবলেট ২০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 500, used: 0 },
-            { id: 10, name: "প্যারাসিটামল ট্যাবলেট ৫০০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 3000, used: 0 },
-            { id: 11, name: "স্যালবিউটামল ট্যাবলেট ২ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 500, used: 0 },
-            { id: 12, name: "ভিটামিন বি-কমপ্লেক্স ট্যাবলেট", unit: "ট্যাবলেট", current: 0, received: 2000, used: 0 },
-            { id: 13, name: "জিঙ্ক ডিসপারসিবল ট্যাবলেট ২০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: 500, used: 0 },
-            { id: 14, name: "ক্লোরফেনিরামিন সিরাপ ৬০ মি. লি.", unit: "বোতল", current: 0, received: 24, used: 0 },
-            { id: 15, name: "স্যালবিউটামল সিরাপ ৬০ মি. লি.", unit: "বোতল", current: 0, received: 24, used: 0 },
-            { id: 16, name: "প্যারাসিটামল সাসপেনশন ৬০ মি. লি.", unit: "বোতল", current: 0, received: 70, used: 0 },
-            { id: 17, name: "জেনশন ভায়োলেট টপিক্যাল সলিউশন ২%, ১০ মি. লি.", unit: "ভায়াল", current: 0, received: 10, used: 0 },
-            { id: 18, name: "বেনজাইল বেনজয়েট এপ্লিকেশন ১০০ মি. লি.", unit: "বোতল", current: 0, received: 24, used: 0 },
-            { id: 19, name: "নিওমাইসিন এন্ড ব্যাসিট্রাসিন অয়েন্টমেন্ট ১০ গ্রাম", unit: "টিউব", current: 0, received: 30, used: 0 },
-            { id: 20, name: "বেনজয়িক এসিড ও স্যালিসাইলিক এসিড অয়েন্টমেন্ট ১ কেজি (কম্পাউন্ড বেনজয়িক এসিড অয়েন্টমেন্ট)", unit: "জার", current: 0, received: 3, used: 0 },
-            { id: 21, name: "ক্লোরামফেনিকল আই ড্রপ ০.৫%, ১০ মি. লি.", unit: "ভায়াল", current: 0, received: 24, used: 0 },
-            { id: 22, name: "ওরাল রিহাইড্রেশন সল্টস্ (ওআরএস)", unit: "প্যাকেট", current: 0, received: 440, used: 0 }
+            { id: 1, name: "অ্যালবেনডাজল ট্যাবলেট ৪০০ মি. গ্রা. (চুষে খাওয়ার জন্য)", unit: "ট্যাবলেট", current: 0, received: , used: 0 },
+            { id: 2, name: "অ্যামলোডিপিন ট্যাবলেট ৫ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: , used: 0 },
+            { id: 3, name: "এন্টাসিড ট্যাবলেট ৬৫০ মি. গ্রা. (চুষে খাওয়ার জন্য)", unit: "ট্যাবলেট", current: 0, received: , used: 0 },
+            { id: 4, name: "ক্লোরফেনিরামিন ট্যাবলেট ৪ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: , used: 0 },
+            { id: 5, name: "ক্যালসিয়াম ল্যাকটেট ট্যাবলেট ৩০০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: , used: 0 },
+            { id: 6, name: "ফেরাস ফিউমারেট এন্ড ফলিক এসিড ট্যাবলেট (২০০ মি. গ্রা. + ০.৪০ মি. গ্রা.)", unit: "ট্যাবলেট", current: 0, received: , used: 0 },
+            { id: 7, name: "হাইওসিন বিউটাইল ব্রোমাইড ট্যাবলেট ১০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: , used: 0 },
+            { id: 8, name: "মেটফরমিন ট্যাবলেট ৫০০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: , used: 0 },
+            { id: 9, name: "প্যান্টোপ্রাজল ট্যাবলেট ২০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: , used: 0 },
+            { id: 10, name: "প্যারাসিটামল ট্যাবলেট ৫০০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: , used: 0 },
+            { id: 11, name: "স্যালবিউটামল ট্যাবলেট ২ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: , used: 0 },
+            { id: 12, name: "ভিটামিন বি-কমপ্লেক্স ট্যাবলেট", unit: "ট্যাবলেট", current: 0, received: , used: 0 },
+            { id: 13, name: "জিঙ্ক ডিসপারসিবল ট্যাবলেট ২০ মি. গ্রা.", unit: "ট্যাবলেট", current: 0, received: , used: 0 },
+            { id: 14, name: "ক্লোরফেনিরামিন সিরাপ ৬০ মি. লি.", unit: "বোতল", current: 0, received: , used: 0 },
+            { id: 15, name: "স্যালবিউটামল সিরাপ ৬০ মি. লি.", unit: "বোতল", current: 0, received: , used: 0 },
+            { id: 16, name: "প্যারাসিটামল সাসপেনশন ৬০ মি. লি.", unit: "বোতল", current: 0, received: , used: 0 },
+            { id: 17, name: "জেনশন ভায়োলেট টপিক্যাল সলিউশন ২%, ১০ মি. লি.", unit: "ভায়াল", current: 0, received: , used: 0 },
+            { id: 18, name: "বেনজাইল বেনজয়েট এপ্লিকেশন ১০০ মি. লি.", unit: "বোতল", current: 0, received: , used: 0 },
+            { id: 19, name: "নিওমাইসিন এন্ড ব্যাসিট্রাসিন অয়েন্টমেন্ট ১০ গ্রাম", unit: "টিউব", current: 0, received: , used: 0 },
+            { id: 20, name: "বেনজয়িক এসিড ও স্যালিসাইলিক এসিড অয়েন্টমেন্ট ১ কেজি (কম্পাউন্ড বেনজয়িক এসিড অয়েন্টমেন্ট)", unit: "জার", current: 0, received: , used: 0 },
+            { id: 21, name: "ক্লোরামফেনিকল আই ড্রপ ০.৫%, ১০ মি. লি.", unit: "ভায়াল", current: 0, received: , used: 0 },
+            { id: 22, name: "ওরাল রিহাইড্রেশন সল্টস্ (ওআরএস)", unit: "প্যাকেট", current: 0, received: , used: 0 }
         ];
 
         const STORAGE_KEY_MEDS = 'bhagba_cc_medicines_v1';
