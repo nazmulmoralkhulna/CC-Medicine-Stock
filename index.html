@@ -1,401 +1,1171 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ওষুধের স্টক ম্যানেজমেন্ট ও লেজার</title>
+  <title>ওষুধের স্টক ম্যানেজমেন্ট ও ১২ মাসের লেজার (২২ প্রকার সরকারি ওষুধ - EDCL)</title>
+  <!-- Load Hind Siliguri Bengali Font -->
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --primary: #0f766e;
       --primary-dark: #115e59;
+      --primary-light: #0d9488;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
       --border: #cbd5e1;
-      --accent: #e6f4f1;
+      --danger: #dc2626;
+      --danger-dark: #b91c1c;
+      --warning: #d97706;
+      --accent: #f0fdfa;
     }
-    * { box-sizing: border-box; font-family: 'Hind Siliguri', sans-serif; }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Hind Siliguri', sans-serif;
+    }
+
     body {
       margin: 0;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
-      padding: 16px;
+      padding: 12px;
+      line-height: 1.45;
     }
+
     .container {
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
     }
+
+    /* Header Section */
     header {
-      background: var(--primary);
-      color: #fff;
-      padding: 20px;
-      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: #ffffff;
+      padding: 18px 14px;
+      border-radius: 14px;
       text-align: center;
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
-      margin-bottom: 18px;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.22);
+      margin-bottom: 14px;
     }
+
+    .gov-subtitle {
+      font-size: clamp(0.85rem, 2.5vw, 0.98rem);
+      font-weight: 500;
+      opacity: 0.96;
+      margin-bottom: 6px;
+      line-height: 1.4;
+    }
+
+    .gov-subtitle span {
+      font-size: clamp(0.78rem, 2.2vw, 0.88rem);
+      opacity: 0.92;
+    }
+
     .clinic-name-input {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px dashed rgba(255, 255, 255, 0.7);
-      color: #fff;
-      font-size: 1.5rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px dashed rgba(255, 255, 255, 0.82);
+      color: #ffffff;
+      font-size: clamp(0.95rem, 3.6vw, 1.45rem);
       font-weight: 700;
       text-align: center;
       width: 100%;
-      max-width: 650px;
-      padding: 6px 12px;
-      border-radius: 8px;
+      max-width: 600px;
+      padding: 8px 10px;
+      border-radius: 10px;
       outline: none;
+      transition: all 0.2s ease;
     }
+
+    .clinic-name-input::placeholder {
+      color: rgba(255, 255, 255, 0.58);
+      font-weight: 400;
+      font-style: italic;
+    }
+
     .clinic-name-input:focus {
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.24);
       border-style: solid;
     }
+
     .edit-hint {
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       opacity: 0.9;
+      margin-top: 5px;
+    }
+
+    .app-subtitle {
+      font-size: clamp(0.88rem, 2.6vw, 1.02rem);
+      font-weight: 600;
       margin-top: 6px;
+      opacity: 0.98;
     }
-    .subtitle {
-      font-size: 1rem;
-      margin-top: 4px;
-      opacity: 0.95;
+
+    .print-period-banner {
+      display: none;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 6px;
+      color: #000000;
     }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: space-between;
-      align-items: center;
+
+    /* Inline Toast Message */
+    .toast-box {
+      display: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      text-align: center;
+    }
+
+    /* Month & Year Controls Card */
+    .period-card {
       background: var(--card);
       padding: 14px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+      margin-bottom: 14px;
     }
-    .search-box {
-      flex: 1;
-      min-width: 220px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
+
+    .period-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .selectors-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--primary-dark);
+    }
+
+    .period-select {
+      padding: 7px 10px;
+      border: 1.5px solid var(--primary);
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #f0fdfa;
+      outline: none;
+      cursor: pointer;
     }
-    .btn-group {
+
+    .nav-arrow-btn {
+      padding: 7px 11px;
+      border: 1.5px solid var(--primary);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-arrow-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .carry-status-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .auto-badge {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      border: 1px solid #5eead4;
+    }
+
+    .auto-badge.manual {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+
+    .btn-restore-auto {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-restore-auto:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Toolbar Section */
+    .toolbar-card {
+      background: var(--card);
+      padding: 12px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+      border: 1px solid #e2e8f0;
     }
-    button {
-      border: none;
-      padding: 9px 14px;
+
+    .search-input {
+      flex: 1 1 200px;
+      min-width: 180px;
+      padding: 9px 12px;
+      border: 1.5px solid var(--border);
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-size: 0.94rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      border: none;
+      padding: 9px 13px;
+      border-radius: 8px;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
+      white-space: nowrap;
+      color: #ffffff;
+      transition: background-color 0.2s ease, transform 0.1s ease;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-secondary { background: #334155; color: #fff; }
-    .btn-secondary:hover { background: #1e293b; }
-    .btn-danger { background: #dc2626; color: #fff; }
-    .btn-danger:hover { background: #b91c1c; }
 
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-csv {
+      background: var(--primary);
+    }
+
+    .btn-csv:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-print {
+      background: #1e293b;
+    }
+
+    .btn-print:hover {
+      background: #0f172a;
+    }
+
+    .btn-reset {
+      background: var(--danger);
+    }
+
+    .btn-reset:hover {
+      background: var(--danger-dark);
+    }
+
+    .btn-cancel {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-cancel:hover {
+      background: #cbd5e1;
+    }
+
+    /* 5 Summary Cards Grid */
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    .summary-card {
+
+    .stat-card {
       background: var(--card);
-      padding: 14px;
+      border: 1px solid #e2e8f0;
+      border-top: 3.5px solid var(--primary);
       border-radius: 10px;
+      padding: 12px 8px;
       text-align: center;
-      border-left: 4px solid var(--primary);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     }
-    .summary-card .label { font-size: 0.88rem; color: var(--muted); }
-    .summary-card .value { font-size: 1.4rem; font-weight: 700; color: var(--primary-dark); margin-top: 4px; }
+
+    .stat-card .s-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .stat-card .s-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 4px;
+    }
+
+    /* Table Card & Horizontal Scroll Wrapper */
+    .table-card {
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
 
     .table-wrap {
-      background: var(--card);
-      border-radius: 10px;
+      width: 100%;
       overflow-x: auto;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      -webkit-overflow-scrolling: touch;
     }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 780px;
+      min-width: 820px;
+      font-size: 0.92rem;
     }
-    th, td {
+
+    thead th {
+      background: var(--primary);
+      color: #ffffff;
       padding: 10px 8px;
+      border: 1px solid #0d6861;
+      text-align: center;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    thead th.name-col {
+      text-align: left;
+      padding-left: 12px;
+      min-width: 240px;
+    }
+
+    tbody td {
+      padding: 7px 8px;
       border: 1px solid #e2e8f0;
       text-align: center;
-      font-size: 0.92rem;
+      vertical-align: middle;
     }
-    th {
-      background: var(--primary);
-      color: #fff;
-      font-weight: 600;
-    }
-    td.name-col {
+
+    tbody td.name-col {
       text-align: left;
+      padding-left: 12px;
       font-weight: 500;
+      color: var(--text);
     }
-    tr:nth-child(even) { background: #f8fafc; }
-    input.qty-input {
-      width: 78px;
-      padding: 6px;
+
+    tbody tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tbody tr:hover {
+      background: var(--accent);
+    }
+
+    .num-input {
+      width: 82px;
+      padding: 6px 6px;
       border: 1px solid var(--border);
       border-radius: 6px;
-      text-align: right;
+      text-align: center;
       font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #ffffff;
+      outline: none;
     }
-    .calc-cell {
-      background: var(--accent);
-      font-weight: 700;
+
+    .num-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.15);
+    }
+
+    .num-input.opening-auto {
+      background: #f0fdfa;
+      border-color: #99f6e4;
       color: var(--primary-dark);
     }
+
+    .num-input.opening-manual {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+
+    .calc-cell {
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--accent);
+    }
+
     tfoot td {
       background: #e2e8f0;
       font-weight: 700;
-    }
-    footer {
+      padding: 10px 8px;
+      border: 1px solid var(--border);
       text-align: center;
-      margin-top: 20px;
-      padding: 12px;
-      font-size: 0.95rem;
-      color: #334155;
-      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text);
     }
 
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 16px;
+      padding: 10px 0;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    /* Custom Confirmation Modal (Hidden by default) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+      text-align: center;
+    }
+
+    .modal-box h3 {
+      margin: 0 0 8px 0;
+      color: var(--danger);
+      font-size: 1.2rem;
+    }
+
+    .modal-box p {
+      margin: 0 0 18px 0;
+      font-size: 0.95rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Mobile Responsive Rules */
+    @media (max-width: 768px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stat-card:last-child {
+        grid-column: span 2;
+      }
+      .toolbar-card .btn {
+        flex: 1 1 calc(50% - 4px);
+        text-align: center;
+      }
+    }
+
+    /* A4 Print Stylesheet */
     @media print {
-      body { background: #fff; padding: 0; }
-      .toolbar, .edit-hint { display: none !important; }
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .period-card,
+      .toolbar-card,
+      .edit-hint,
+      .toast-box,
+      .modal-backdrop {
+        display: none !important;
+      }
+      .print-period-banner {
+        display: block !important;
+      }
       header {
-        background: #fff !important;
-        color: #000 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1.5px solid #0f766e;
         box-shadow: none;
-        border: 1px solid #000;
-        padding: 12px;
+        padding: 10px;
+        margin-bottom: 10px;
       }
       .clinic-name-input {
         background: transparent !important;
         border: none !important;
-        color: #000 !important;
-        font-size: 1.4rem;
+        color: #000000 !important;
+        font-size: 1.3rem;
+        padding: 0;
       }
-      th { background: #e2e8f0 !important; color: #000 !important; }
-      input.qty-input { border: none; background: transparent; text-align: center; }
-      .summary-grid { display: none; }
-      footer { border-top: 1px solid #cbd5e1; margin-top: 16px; }
+      .summary-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+        margin-bottom: 10px;
+      }
+      .stat-card {
+        border: 1px solid #000000;
+        border-top: 2px solid #000000;
+        box-shadow: none;
+        padding: 6px 4px;
+      }
+      .stat-card:last-child {
+        grid-column: span 1;
+      }
+      .stat-card .s-val {
+        font-size: 1.05rem;
+      }
+      .table-card {
+        box-shadow: none;
+        border: none;
+        overflow: visible;
+      }
+      .table-wrap {
+        overflow: visible;
+      }
+      table {
+        min-width: 100%;
+        font-size: 0.8rem;
+      }
+      thead th {
+        background: #e2e8f0 !important;
+        color: #000000 !important;
+        border: 1px solid #000000;
+        padding: 6px 4px;
+        white-space: normal;
+      }
+      tbody td,
+      tfoot td {
+        border: 1px solid #000000;
+        padding: 4px;
+      }
+      .num-input {
+        border: none !important;
+        background: transparent !important;
+        color: #000000 !important;
+        width: auto;
+        padding: 0;
+        font-size: 0.8rem;
+      }
+      .calc-cell {
+        background: transparent !important;
+        color: #000000 !important;
+      }
+      footer {
+        display: block !important;
+        border-top: 1px solid #cbd5e1;
+        margin-top: 12px;
+        padding-top: 6px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- Header Section -->
     <header>
-      <input type="text" id="clinicNameInput" class="clinic-name-input" value="ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা" />
+      <div class="gov-subtitle">
+        কমিউনিটি ক্লিনিক স্বাস্থ্য সহায়তা ট্রাস্ট<br>
+        <span>স্বাস্থ্য সেবা বিভাগ, স্বাস্থ্য ও পরিবার কল্যাণ মন্ত্রণালয়</span>
+      </div>
+      <input
+        type="text"
+        id="clinicNameInput"
+        class="clinic-name-input"
+        value=""
+        placeholder="যেমন: ভাগবা কমিউনিটি ক্লিনিক, কয়রা, খুলনা"
+        aria-label="ক্লিনিকের নাম"
+      />
       <div class="edit-hint">(ক্লিনিকের নাম পরিবর্তন করতে উপরের নামের ওপর ক্লিক করে এডিট করুন)</div>
-      <div class="subtitle">ওষুধের স্টক ম্যানেজমেন্ট ও দৈনিক লেজার (২২ প্রকার সরকারি ওষুধ - EDCL)</div>
+      <div class="app-subtitle">ওষুধের স্টক ম্যানেজমেন্ট ও ১২ মাসের লেজার (২২ প্রকার সরকারি ওষুধ - EDCL)</div>
+      <div class="print-period-banner" id="printPeriodBanner">মাস: ডিসেম্বর ২০২৬</div>
     </header>
 
-    <div class="toolbar">
-      <input type="text" id="searchInput" class="search-box" placeholder="ওষুধের নাম লিখে খুঁজুন..." />
-      <div class="btn-group">
-        <button class="btn-primary" onclick="exportCSV()">CSV ডাউনলোড</button>
-        <button class="btn-secondary" onclick="window.print()">প্রিন্ট রিপোর্ট (A4)</button>
-        <button class="btn-danger" onclick="resetAll()">সব শূন্য (Reset) করুন</button>
+    <!-- Inline Toast Notification -->
+    <div id="toastBox" class="toast-box" role="status"></div>
+
+    <!-- Month & Year Navigation Bar -->
+    <div class="period-card">
+      <div class="period-top">
+        <div class="selectors-group">
+          <div class="select-wrap">
+            <label for="monthSelect">মাস:</label>
+            <select id="monthSelect" class="period-select" onchange="selectMonth(this.value)">
+              <option value="0">জানুয়ারি</option>
+              <option value="1">ফেব্রুয়ারি</option>
+              <option value="2">মার্চ</option>
+              <option value="3">এপ্রিল</option>
+              <option value="4">মে</option>
+              <option value="5">জুন</option>
+              <option value="6">জুলাই</option>
+              <option value="7">আগস্ট</option>
+              <option value="8">সেপ্টেম্বর</option>
+              <option value="9">অক্টোবর</option>
+              <option value="10">নভেম্বর</option>
+              <option value="11" selected>ডিসেম্বর</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <label for="yearSelect">বছর:</label>
+            <select id="yearSelect" class="period-select" onchange="changeYear(this.value)">
+              <option value="2024">২০২৪</option>
+              <option value="2025">২০২৫</option>
+              <option value="2026" selected>২০২৬</option>
+              <option value="2027">২০২৭</option>
+              <option value="2028">২০২৮</option>
+              <option value="2029">২০২৯</option>
+              <option value="2030">২০৩০</option>
+            </select>
+          </div>
+          <button type="button" class="nav-arrow-btn" onclick="stepMonth(-1)" title="পূর্বের মাস">← পূর্বের মাস</button>
+          <button type="button" class="nav-arrow-btn" onclick="stepMonth(1)" title="পরের মাস">পরের মাস →</button>
+        </div>
+
+        <div class="carry-status-wrap" id="carryStatusWrap">
+          <span class="auto-badge" id="carryBadge">স্বয়ংক্রিয় ক্যারি-ফরওয়ার্ড চালু</span>
+          <button
+            type="button"
+            id="restoreAutoBtn"
+            class="btn-restore-auto"
+            style="display: none;"
+            onclick="restoreAutoCarryForward()"
+          >
+            অটো ক্যারি-ফরওয়ার্ড রিসেট
+          </button>
+        </div>
       </div>
     </div>
 
+    <!-- Toolbar Card -->
+    <div class="toolbar-card">
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="ওষুধের নাম লিখে খুঁজুন..."
+        oninput="renderTable()"
+      />
+      <button type="button" class="btn btn-csv" onclick="exportCSV()">CSV ডাউনলোড</button>
+      <button type="button" class="btn btn-print" onclick="window.print()">প্রিন্ট রিপোর্ট (A4)</button>
+      <button type="button" class="btn btn-reset" onclick="openModal('month')">সব শূন্য (Reset) করুন</button>
+    </div>
+
+    <!-- 5 Summary Cards -->
     <div class="summary-grid">
-      <div class="summary-card">
-        <div class="label">মোট বর্তমান স্টক</div>
-        <div class="value" id="sumOpening">0</div>
+      <div class="stat-card">
+        <div class="s-label">মোট পূর্বের মজুদ</div>
+        <div class="s-val" id="sumOpening">0</div>
       </div>
-      <div class="summary-card">
-        <div class="label">মোট প্রাপ্ত মেডিসিন</div>
-        <div class="value" id="sumReceived">0</div>
+      <div class="stat-card">
+        <div class="s-label">মোট প্রাপ্ত মেডিসিন</div>
+        <div class="s-val" id="sumReceived">0</div>
       </div>
-      <div class="summary-card">
-        <div class="label">সর্বমোট (স্টক + প্রাপ্ত)</div>
-        <div class="value" id="sumTotal">0</div>
+      <div class="stat-card">
+        <div class="s-label">সর্বমোট</div>
+        <div class="s-val" id="sumTotal">0</div>
       </div>
-      <div class="summary-card">
-        <div class="label">মোট খরচ</div>
-        <div class="value" id="sumDispensed">0</div>
+      <div class="stat-card">
+        <div class="s-label">মোট খরচ</div>
+        <div class="s-val" id="sumUsed">0</div>
       </div>
-      <div class="summary-card">
-        <div class="label">মোট অবশিষ্ট স্টক</div>
-        <div class="value" id="sumRemaining">0</div>
+      <div class="stat-card">
+        <div class="s-label">মোট অবশিষ্ট স্টক</div>
+        <div class="s-val" id="sumRemaining">0</div>
       </div>
     </div>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>ক্রমিক</th>
-            <th>ওষুধের নাম ও মাত্রা</th>
-            <th>ইউনিট</th>
-            <th>বর্তমান স্টক</th>
-            <th>প্রাপ্ত মেডিসিন</th>
-            <th>মোট</th>
-            <th>খরচ</th>
-            <th>অবশিষ্ট স্টক</th>
-          </tr>
-        </thead>
-        <tbody id="medicineTableBody"></tbody>
-        <tfoot>
-          <tr>
-            <td colspan="3">সর্বমোট (Total)</td>
-            <td id="footOpening">0</td>
-            <td id="footReceived">0</td>
-            <td id="footTotal">0</td>
-            <td id="footDispensed">0</td>
-            <td id="footRemaining">0</td>
-          </tr>
-        </tfoot>
-      </table>
+    <!-- Main Ledger Table with Horizontal Scroll Wrapper -->
+    <div class="table-card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 55px;">ক্রমিক</th>
+              <th class="name-col">ওষুধের নাম ও মাত্রা</th>
+              <th style="width: 82px;">ইউনিট</th>
+              <th style="width: 112px;">পূর্বের মজুদ<br><span style="font-size:0.74rem; font-weight:400;">(Opening)</span></th>
+              <th style="width: 112px;">প্রাপ্ত মেডিসিন<br><span style="font-size:0.74rem; font-weight:400;">(Received)</span></th>
+              <th style="width: 88px;">মোট</th>
+              <th style="width: 100px;">খরচ<br><span style="font-size:0.74rem; font-weight:400;">(Used)</span></th>
+              <th style="width: 105px;">অবশিষ্ট স্টক<br><span style="font-size:0.74rem; font-weight:400;">(Remaining)</span></th>
+            </tr>
+          </thead>
+          <tbody id="stockTableBody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">সর্বমোট (Total)</td>
+              <td id="footOpening">0</td>
+              <td id="footReceived">0</td>
+              <td id="footTotal">0</td>
+              <td id="footUsed">0</td>
+              <td id="footRemaining">0</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
     </div>
 
+    <!-- Footer Credit -->
     <footer>
       প্রস্তুতকারকঃ নাজমূল মোড়ল, কয়রা, খুলনা।
     </footer>
   </div>
 
+  <!-- Custom Confirmation Modal (Hidden by default; no alert/confirm) -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h3 id="modalTitle">নিশ্চিত করুন</h3>
+      <p id="modalDesc">—</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-cancel" onclick="closeModal()">বাতিল করুন</button>
+        <button type="button" class="btn btn-reset" onclick="executeConfirmedReset()">হ্যাঁ, শূন্য করুন</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    const defaultMedicines = [
-      { id: 1, name: "অ্যালবেনডাজল ট্যাবলেট ৪০০ মি. গ্রা. (চুষে খাওয়ার জন্য)", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
-      { id: 2, name: "অ্যামলোডিপিন ট্যাবলেট ৫ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
-      { id: 3, name: "এন্টাসিড ট্যাবলেট ৬৫০ মি. গ্রা. (চুষে খাওয়ার জন্য)", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
-      { id: 4, name: "ক্লোরফেনিরামিন ট্যাবলেট ৪ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
-      { id: 5, name: "ক্যালসিয়াম ল্যাকটেট ট্যাবলেট ৩০০ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
-      { id: 6, name: "ফেরাস ফিউমারেট এন্ড ফলিক এসিড ট্যাবলেট (২০০ মি. গ্রা. + ০.৪০ মি. গ্রা.)", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
-      { id: 7, name: "হাইওসিন বিউটাইল ব্রোমাইড ট্যাবলেট ১০ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
-      { id: 8, name: "মেটফরমিন ট্যাবলেট ৫০০ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
-      { id: 9, name: "প্যান্টোপ্রাজল ট্যাবলেট ২০ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
-      { id: 10, name: "প্যারাসিটামল ট্যাবলেট ৫০০ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
-      { id: 11, name: "স্যালবিউটামল ট্যাবলেট ২ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
-      { id: 12, name: "ভিটামিন বি-কমপ্লেক্স ট্যাবলেট", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
-      { id: 13, name: "জিঙ্ক ডিসপারসিবল ট্যাবলেট ২০ মি. গ্রা.", unit: "ট্যাবলেট", opening: 0, received: 0, dispensed: 0 },
-      { id: 14, name: "ক্লোরফেনিরামিন সিরাপ ৬০ মি. লি.", unit: "বোতল", opening: 0, received: 0, dispensed: 0 },
-      { id: 15, name: "স্যালবিউটামল সিরাপ ৬০ মি. লি.", unit: "বোতল", opening: 0, received: 0, dispensed: 0 },
-      { id: 16, name: "প্যারাসিটামল সাসপেনশন ৬০ মি. লি.", unit: "বোতল", opening: 0, received: 0, dispensed: 0 },
-      { id: 17, name: "জেনশন ভায়োলেট টপিক্যাল সলিউশন ২%, ১০ মি. লি.", unit: "ভায়াল", opening: 0, received: 0, dispensed: 0 },
-      { id: 18, name: "বেনজাইল বেনজয়েট এপ্লিকেশন ১০০ মি. লি.", unit: "বোতল", opening: 0, received: 0, dispensed: 0 },
-      { id: 19, name: "নিওমাইসিন এন্ড ব্যাসিট্রাসিন অয়েন্টমেন্ট ১০ গ্রাম", unit: "টিউব", opening: 0, received: 0, dispensed: 0 },
-      { id: 20, name: "বেনজয়িক এসিড ও স্যালিসাইলিক এসিড অয়েন্টমেন্ট ১ কেজি (কম্পাউন্ড বেনজয়িক এসিড অয়েন্টমেন্ট)", unit: "জার", opening: 0, received: 0, dispensed: 0 },
-      { id: 21, name: "ক্লোরামফেনিকল আই ড্রপ ০.৫%, ১০ মি. লি.", unit: "ভায়াল", opening: 0, received: 0, dispensed: 0 },
-      { id: 22, name: "ওরাল রিহাইড্রেশন সল্টস্ (ওআরএস)", unit: "প্যাকেট", opening: 0, received: 0, dispensed: 0 }
+    // Storage Keys
+    const CLINIC_NAME_KEY = "edcl_ledger_clinic_name";
+    const LEDGER_12M_KEY = "edcl_12month_ledger_v1";
+
+    // Bengali Months & Digit Converter
+    const bnMonths = [
+      "জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল",
+      "মে", "জুন", "জুলাই", "আগস্ট",
+      "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"
+    ];
+    const bnDigits = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+    function toBn(val) {
+      return String(val).replace(/\d/g, d => bnDigits[d]);
+    }
+
+    // Exact 22 EDCL Medicines Master List
+    const MEDICINES = [
+      { id: 1, name: "অ্যালবেনডাজল ট্যাবলেট ৪০০ মি. গ্রা. (চুষে খাওয়ার জন্য)", unit: "ট্যাবলেট" },
+      { id: 2, name: "অ্যামলোডিপিন ট্যাবলেট ৫ মি. গ্রা.", unit: "ট্যাবলেট" },
+      { id: 3, name: "এন্টাসিড ট্যাবলেট ৬৫০ মি. গ্রা. (চুষে খাওয়ার জন্য)", unit: "ট্যাবলেট" },
+      { id: 4, name: "ক্লোরফেনিরামিন ট্যাবলেট ৪ মি. গ্রা.", unit: "ট্যাবলেট" },
+      { id: 5, name: "ক্যালসিয়াম ল্যাকটেট ট্যাবলেট ৩০০ মি. গ্রা.", unit: "ট্যাবলেট" },
+      { id: 6, name: "ফেরাস ফিউমারেট এন্ড ফলিক এসিড ট্যাবলেট (২০০ মি. গ্রা. + ০.৪০ মি. গ্রা.)", unit: "ট্যাবলেট" },
+      { id: 7, name: "হাইওসিন বিউটাইল ব্রোমাইড ট্যাবলেট ১০ মি. গ্রা.", unit: "ট্যাবলেট" },
+      { id: 8, name: "মেটফরমিন ট্যাবলেট ৫০০ মি. গ্রা.", unit: "ট্যাবলেট" },
+      { id: 9, name: "প্যান্টোপ্রাজল ট্যাবলেট ২০ মি. গ্রা.", unit: "ট্যাবলেট" },
+      { id: 10, name: "প্যারাসিটামল ট্যাবলেট ৫০০ মি. গ্রা.", unit: "ট্যাবলেট" },
+      { id: 11, name: "স্যালবিউটামল ট্যাবলেট ২ মি. গ্রা.", unit: "ট্যাবলেট" },
+      { id: 12, name: "ভিটামিন বি-কমপ্লেক্স ট্যাবলেট", unit: "ট্যাবলেট" },
+      { id: 13, name: "জিঙ্ক ডিসপারসিবল ট্যাবলেট ২০ মি. গ্রা.", unit: "ট্যাবলেট" },
+      { id: 14, name: "ক্লোরফেনিরামিন সিরাপ ৬০ মি. লি.", unit: "বোতল" },
+      { id: 15, name: "স্যালবিউটামল সিরাপ ৬০ মি. লি.", unit: "বোতল" },
+      { id: 16, name: "প্যারাসিটামল সাসপেনশন ৬০ মি. লি.", unit: "বোতল" },
+      { id: 17, name: "জেনশন ভায়োলেট টপিক্যাল সলিউশন ২%, ১০ মি. লি.", unit: "ভায়াল" },
+      { id: 18, name: "বেনজাইল বেনজয়েট এপ্লিকেশন ১০০ মি. লি.", unit: "বোতল" },
+      { id: 19, name: "নিওমাইসিন এন্ড ব্যাসিট্রাসিন অয়েন্টমেন্ট ১০ গ্রাম", unit: "টিউব" },
+      { id: 20, name: "বেনজয়িক এসিড ও স্যালিসাইলিক এসিড অয়েন্টমেন্ট ১ কেজি (কম্পাউন্ড বেনজয়িক এসিড অয়েন্টমেন্ট)", unit: "জার" },
+      { id: 21, name: "ক্লোরামফেনিকল আই ড্রপ ০.৫%, ১০ মি. লি.", unit: "ভায়াল" },
+      { id: 22, name: "ওরাল রিহাইড্রেশন সল্টস্ (ওআরএস)", unit: "প্যাকেট" }
     ];
 
-    const STORAGE_KEY = "bhagba_cc_medicine_v2";
-    const CLINIC_NAME_KEY = "bhagba_cc_clinic_name";
+    // Current Selection State (Defaults to December 2026)
+    let selectedYear = 2026;
+    let selectedMonth = 11; // 0 = জানুয়ারি ... 11 = ডিসেম্বর
+    let pendingResetMode = null;
 
-    let medicines = JSON.parse(localStorage.getItem(STORAGE_KEY)) || defaultMedicines;
+    // Master Ledger Data Structure:
+    // ledgerData[year][monthIndex][medId] = { received: number, used: number, manualOpening: number | null }
+    let ledgerData = {};
 
-    const clinicNameInput = document.getElementById("clinicNameInput");
-    const savedClinicName = localStorage.getItem(CLINIC_NAME_KEY);
-    if (savedClinicName) {
-      clinicNameInput.value = savedClinicName;
+    // Toast Notification Helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      if (!box) return;
+      box.textContent = msg;
+      box.style.display = "block";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.style.display = "none";
+      }, 3000);
     }
+
+    // Clinic Name Persistence
+    const clinicNameInput = document.getElementById("clinicNameInput");
+    try {
+      const savedName = localStorage.getItem(CLINIC_NAME_KEY);
+      if (savedName) clinicNameInput.value = savedName;
+    } catch (e) {}
     clinicNameInput.addEventListener("input", () => {
-      localStorage.setItem(CLINIC_NAME_KEY, clinicNameInput.value);
+      try {
+        localStorage.setItem(CLINIC_NAME_KEY, clinicNameInput.value);
+      } catch (e) {}
     });
 
-    function saveData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(medicines));
+    // Load & Save 12-Month Ledger Data
+    function loadLedgerData() {
+      try {
+        const raw = localStorage.getItem(LEDGER_12M_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            ledgerData = parsed;
+          }
+        }
+      } catch (e) {
+        ledgerData = {};
+      }
+    }
+
+    function saveLedgerData() {
+      try {
+        localStorage.setItem(LEDGER_12M_KEY, JSON.stringify(ledgerData));
+      } catch (e) {}
+    }
+
+    function ensureMonthData(year, month) {
+      if (!ledgerData[year]) ledgerData[year] = {};
+      if (!ledgerData[year][month]) ledgerData[year][month] = {};
+      MEDICINES.forEach(m => {
+        if (!ledgerData[year][month][m.id]) {
+          ledgerData[year][month][m.id] = { received: 0, used: 0, manualOpening: null };
+        }
+      });
+    }
+
+    // Calculate carry-forward opening stock for a specific medicine at (year, month)
+    function getComputedRow(year, month, medId) {
+      const startYear = Math.min(2024, year);
+      let prevRemaining = 0;
+
+      for (let y = startYear; y <= year; y++) {
+        const maxM = (y === year) ? month : 11;
+        for (let m = 0; m <= maxM; m++) {
+          const entry = ledgerData[y]?.[m]?.[medId] || { received: 0, used: 0, manualOpening: null };
+          const hasManual = (entry.manualOpening !== null && entry.manualOpening !== undefined && entry.manualOpening !== "");
+          const opening = hasManual ? Number(entry.manualOpening) : prevRemaining;
+          const received = Number(entry.received) || 0;
+          const used = Number(entry.used) || 0;
+          const total = opening + received;
+          const remaining = total - used;
+
+          if (y === year && m === month) {
+            return {
+              opening,
+              received,
+              total,
+              used,
+              remaining,
+              isManual: hasManual
+            };
+          }
+          prevRemaining = remaining;
+        }
+      }
+      return { opening: 0, received: 0, total: 0, used: 0, remaining: 0, isManual: false };
+    }
+
+    function monthHasManualOverride(year, month) {
+      if (!ledgerData[year]?.[month]) return false;
+      return MEDICINES.some(m => {
+        const e = ledgerData[year][month][m.id];
+        return e && e.manualOpening !== null && e.manualOpening !== undefined && e.manualOpening !== "";
+      });
+    }
+
+    function updatePeriodUI() {
+      const periodText = `মাস: ${bnMonths[selectedMonth]} ${toBn(selectedYear)}`;
+      const printBanner = document.getElementById("printPeriodBanner");
+      if (printBanner) printBanner.textContent = periodText;
+
+      const monthSelect = document.getElementById("monthSelect");
+      const yearSelect = document.getElementById("yearSelect");
+      if (monthSelect) monthSelect.value = String(selectedMonth);
+      if (yearSelect) yearSelect.value = String(selectedYear);
+
+      const badge = document.getElementById("carryBadge");
+      const restoreBtn = document.getElementById("restoreAutoBtn");
+      const hasManual = monthHasManualOverride(selectedYear, selectedMonth);
+
+      if (hasManual) {
+        badge.textContent = "ম্যানুয়াল পূর্বের মজুদ সক্রিয়";
+        badge.className = "auto-badge manual";
+        restoreBtn.style.display = "inline-block";
+      } else {
+        badge.textContent = "স্বয়ংক্রিয় ক্যারি-ফরওয়ার্ড চালু";
+        badge.className = "auto-badge";
+        restoreBtn.style.display = "none";
+      }
+    }
+
+    function changeYear(val) {
+      selectedYear = parseInt(val, 10) || 2026;
+      renderTable();
+    }
+
+    function selectMonth(idx) {
+      selectedMonth = parseInt(idx, 10);
+      renderTable();
+    }
+
+    function stepMonth(delta) {
+      let m = selectedMonth + delta;
+      let y = selectedYear;
+      if (m < 0) {
+        if (y > 2024) {
+          y -= 1;
+          m = 11;
+        } else {
+          return;
+        }
+      } else if (m > 11) {
+        if (y < 2030) {
+          y += 1;
+          m = 0;
+        } else {
+          return;
+        }
+      }
+      selectedYear = y;
+      selectedMonth = m;
+      renderTable();
+    }
+
+    function restoreAutoCarryForward() {
+      ensureMonthData(selectedYear, selectedMonth);
+      MEDICINES.forEach(m => {
+        ledgerData[selectedYear][selectedMonth][m.id].manualOpening = null;
+      });
+      saveLedgerData();
+      renderTable();
+      showToast(`${bnMonths[selectedMonth]} ${toBn(selectedYear)} মাসের পূর্বের মজুদ স্বয়ংক্রিয় ক্যারি-ফরওয়ার্ডে ফিরিয়ে আনা হয়েছে।`);
+    }
+
+    function updateTotals() {
+      let sOpen = 0, sRec = 0, sTot = 0, sUsed = 0, sRem = 0;
+      MEDICINES.forEach(m => {
+        const row = getComputedRow(selectedYear, selectedMonth, m.id);
+        sOpen += row.opening;
+        sRec += row.received;
+        sTot += row.total;
+        sUsed += row.used;
+        sRem += row.remaining;
+      });
+
+      document.getElementById("sumOpening").textContent = sOpen;
+      document.getElementById("sumReceived").textContent = sRec;
+      document.getElementById("sumTotal").textContent = sTot;
+      document.getElementById("sumUsed").textContent = sUsed;
+      document.getElementById("sumRemaining").textContent = sRem;
+
+      document.getElementById("footOpening").textContent = sOpen;
+      document.getElementById("footReceived").textContent = sRec;
+      document.getElementById("footTotal").textContent = sTot;
+      document.getElementById("footUsed").textContent = sUsed;
+      document.getElementById("footRemaining").textContent = sRem;
+    }
+
+    function handleInput(medId, field, rawVal) {
+      ensureMonthData(selectedYear, selectedMonth);
+      const entry = ledgerData[selectedYear][selectedMonth][medId];
+      const num = parseFloat(rawVal);
+      const cleanNum = isNaN(num) || num < 0 ? 0 : num;
+
+      if (field === "opening") {
+        entry.manualOpening = cleanNum;
+      } else if (field === "received") {
+        entry.received = cleanNum;
+      } else if (field === "used") {
+        entry.used = cleanNum;
+      }
+
+      saveLedgerData();
+
+      const row = getComputedRow(selectedYear, selectedMonth, medId);
+      const totEl = document.getElementById(`tot-${medId}`);
+      const remEl = document.getElementById(`rem-${medId}`);
+      if (totEl) totEl.textContent = row.total;
+      if (remEl) remEl.textContent = row.remaining;
+
+      if (field === "opening") {
+        const openInput = document.getElementById(`open-${medId}`);
+        if (openInput) {
+          openInput.classList.remove("opening-auto");
+          openInput.classList.add("opening-manual");
+        }
+        updatePeriodUI();
+      }
+
+      updateTotals();
     }
 
     function renderTable() {
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      const tbody = document.getElementById("medicineTableBody");
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const tbody = document.getElementById("stockTableBody");
       tbody.innerHTML = "";
 
-      let sumOpening = 0, sumReceived = 0, sumTotal = 0, sumDispensed = 0, sumRemaining = 0;
-
-      medicines.forEach((med, index) => {
-        const total = med.opening + med.received;
-        const remaining = total - med.dispensed;
-
-        sumOpening += med.opening;
-        sumReceived += med.received;
-        sumTotal += total;
-        sumDispensed += med.dispensed;
-        sumRemaining += remaining;
-
-        if (query && !med.name.toLowerCase().includes(query)) return;
+      const filtered = MEDICINES.filter(m => m.name.toLowerCase().includes(q));
+      filtered.forEach(m => {
+        const row = getComputedRow(selectedYear, selectedMonth, m.id);
+        const openClass = row.isManual ? "num-input opening-manual" : "num-input opening-auto";
+        const openTitle = row.isManual
+          ? "ম্যানুয়ালি পরিবর্তিত পূর্বের মজুদ"
+          : "পূর্ববর্তী মাসের অবশিষ্ট স্টক থেকে স্বয়ংক্রিয়ভাবে এসেছে";
 
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td>${med.id}</td>
-          <td class="name-col">${med.name}</td>
-          <td>${med.unit}</td>
-          <td><input type="number" min="0" class="qty-input" value="${med.opening}" onchange="updateQty(${index}, 'opening', this.value)" /></td>
-          <td><input type="number" min="0" class="qty-input" value="${med.received}" onchange="updateQty(${index}, 'received', this.value)" /></td>
-          <td class="calc-cell">${total}</td>
-          <td><input type="number" min="0" class="qty-input" value="${med.dispensed}" onchange="updateQty(${index}, 'dispensed', this.value)" /></td>
-          <td class="calc-cell">${remaining}</td>
+          <td>${m.id}</td>
+          <td class="name-col">${m.name}</td>
+          <td>${m.unit}</td>
+          <td>
+            <input
+              type="number"
+              min="0"
+              id="open-${m.id}"
+              class="${openClass}"
+              title="${openTitle}"
+              value="${row.opening}"
+              oninput="handleInput(${m.id}, 'opening', this.value)"
+            />
+          </td>
+          <td>
+            <input
+              type="number"
+              min="0"
+              class="num-input"
+              value="${row.received}"
+              oninput="handleInput(${m.id}, 'received', this.value)"
+            />
+          </td>
+          <td class="calc-cell" id="tot-${m.id}">${row.total}</td>
+          <td>
+            <input
+              type="number"
+              min="0"
+              class="num-input"
+              value="${row.used}"
+              oninput="handleInput(${m.id}, 'used', this.value)"
+            />
+          </td>
+          <td class="calc-cell" id="rem-${m.id}">${row.remaining}</td>
         `;
         tbody.appendChild(tr);
       });
 
-      document.getElementById("sumOpening").innerText = sumOpening;
-      document.getElementById("sumReceived").innerText = sumReceived;
-      document.getElementById("sumTotal").innerText = sumTotal;
-      document.getElementById("sumDispensed").innerText = sumDispensed;
-      document.getElementById("sumRemaining").innerText = sumRemaining;
-
-      document.getElementById("footOpening").innerText = sumOpening;
-      document.getElementById("footReceived").innerText = sumReceived;
-      document.getElementById("footTotal").innerText = sumTotal;
-      document.getElementById("footDispensed").innerText = sumDispensed;
-      document.getElementById("footRemaining").innerText = sumRemaining;
+      updatePeriodUI();
+      updateTotals();
     }
 
-    function updateQty(index, field, val) {
-      const num = Math.max(0, parseInt(val, 10) || 0);
-      medicines[index][field] = num;
-      saveData();
-      renderTable();
-    }
-
-    function resetAll() {
-      if (confirm("আপনি কি নিশ্চিত যে সব ওষুধের বর্তমান স্টক, প্রাপ্ত মেডিসিন ও খরচের হিসাব শূন্য (0) করতে চান?")) {
-        medicines = defaultMedicines.map(m => ({ ...m, opening: 0, received: 0, dispensed: 0 }));
-        saveData();
-        renderTable();
+    function openModal(mode) {
+      pendingResetMode = mode;
+      const titleEl = document.getElementById("modalTitle");
+      const descEl = document.getElementById("modalDesc");
+      if (mode === "month") {
+        titleEl.textContent = "এই মাসের ডেটা শূন্য করবেন?";
+        descEl.textContent = `আপনি কি নিশ্চিতভাবে ${bnMonths[selectedMonth]} ${toBn(selectedYear)} মাসের সকল ওষুধের প্রাপ্ত মেডিসিন, খরচ এবং ম্যানুয়াল পূর্বের মজুদ শূন্য করতে চান?`;
+      } else {
+        titleEl.textContent = "সব মাসের ডেটা রিসেট করবেন?";
+        descEl.textContent = "সতর্কতা: এটি সকল বছর ও ১২ মাসের সংরক্ষিত সব হিসাব স্থায়ীভাবে শূন্য (0) করে দেবে। আপনি কি নিশ্চিত?";
       }
+      document.getElementById("confirmModal").classList.add("active");
+    }
+
+    function closeModal() {
+      pendingResetMode = null;
+      document.getElementById("confirmModal").classList.remove("active");
+    }
+
+    function executeConfirmedReset() {
+      if (pendingResetMode === "month") {
+        if (ledgerData[selectedYear] && ledgerData[selectedYear][selectedMonth]) {
+          delete ledgerData[selectedYear][selectedMonth];
+        }
+        saveLedgerData();
+        renderTable();
+        showToast(`${bnMonths[selectedMonth]} ${toBn(selectedYear)} মাসের ডেটা শূন্য করা হয়েছে।`);
+      } else if (pendingResetMode === "all") {
+        ledgerData = {};
+        saveLedgerData();
+        renderTable();
+        showToast("সকল বছর ও ১২ মাসের ডেটা সম্পূর্ণ রিসেট করা হয়েছে।");
+      }
+      closeModal();
     }
 
     function exportCSV() {
-      const clinicName = clinicNameInput.value || "কমিউনিটি ক্লিনিক";
-      let csv = `\uFEFF${clinicName}\n`;
-      csv += "ক্রমিক,ওষুধের নাম ও মাত্রা,ইউনিট,বর্তমান স্টক,প্রাপ্ত মেডিসিন,মোট,খরচ,অবশিষ্ট স্টক\n";
-      medicines.forEach(m => {
-        const total = m.opening + m.received;
-        const remaining = total - m.dispensed;
-        csv += `${m.id},"${m.name}",${m.unit},${m.opening},${m.received},${total},${m.dispensed},${remaining}\n`;
+      const mName = bnMonths[selectedMonth];
+      let csv = `\uFEFFমাস: ${mName} ${selectedYear}\n`;
+      csv += "ক্রমিক,ওষুধের নাম ও মাত্রা,ইউনিট,পূর্বের মজুদ (Opening),প্রাপ্ত মেডিসিন (Received),মোট,খরচ (Used),অবশিষ্ট স্টক (Remaining)\n";
+
+      MEDICINES.forEach(m => {
+        const row = getComputedRow(selectedYear, selectedMonth, m.id);
+        csv += `${m.id},"${m.name}","${m.unit}",${row.opening},${row.received},${row.total},${row.used},${row.remaining}\n`;
       });
-      csv += "\nপ্রস্তুতকারকঃ নাজমূল মোড়ল, কয়রা, খুলনা।\n";
 
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "medicine_stock_report.csv";
+      a.download = `edcl-stock-${selectedYear}-${String(selectedMonth + 1).padStart(2, "0")}.csv`;
       a.click();
       URL.revokeObjectURL(url);
+      showToast(`${mName} ${toBn(selectedYear)} মাসের CSV ফাইল ডাউনলোড শুরু হয়েছে।`);
     }
 
-    document.getElementById("searchInput").addEventListener("input", renderTable);
+    // Initialize Application
+    loadLedgerData();
     renderTable();
   </script>
 </body>
